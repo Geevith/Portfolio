@@ -1,0 +1,45 @@
+.contact-container {
+    height: 90vh;
+    background-color: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.contact-content h1 {
+    font-size: 3.5rem;
+    color: mediumspringgreen;
+    margin-bottom: 20px;
+}
+
+.contact-content p {
+    font-size: 1.2rem;
+    color: #ccc;
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.contact-btn {
+    text-decoration: none;
+    padding: 15px 40px;
+    border: 2px solid mediumspringgreen;
+    color: mediumspringgreen;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.contact-btn:hover {
+    background-color: mediumspringgreen;
+    color: black;
+    transform: scale(1.1);
+}

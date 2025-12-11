@@ -1,0 +1,147 @@
+/* --- Main Layout --- */
+.academics-container {
+    background-color: black;
+    color: white;
+    min-height: 100vh;
+    padding: 80px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section-title {
+    font-size: 3rem;
+    color: mediumspringgreen;
+    margin-bottom: 60px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* --- Timeline Wrapper --- */
+.timeline {
+    position: relative;
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    /* The vertical line running down the left */
+    border-left: 3px solid #333;
+    padding-left: 0;
+}
+
+/* --- Individual Timeline Item --- */
+.timeline-item {
+    position: relative;
+    margin-bottom: 50px; /* Space between cards */
+    padding-left: 40px; /* Space between line and card */
+}
+
+/* Last item shouldn't have extra bottom margin */
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+/* --- The Glowing Dot --- */
+.timeline-dot {
+    position: absolute;
+    left: -11px; /* Centers the dot on the 3px border line */
+    top: 30px; /* Aligns dot with the top of the card */
+    width: 20px;
+    height: 20px;
+    background-color: black;
+    border: 3px solid mediumspringgreen;
+    border-radius: 50%;
+    box-shadow: 0 0 10px mediumspringgreen; /* Neon glow */
+    transition: background-color 0.3s ease;
+    z-index: 1;
+}
+
+.timeline-item:hover .timeline-dot {
+    background-color: mediumspringgreen;
+}
+
+/* --- Content Card --- */
+.timeline-content {
+    background-color: #111; /* Dark grey card */
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* Little arrow pointing from card to line */
+.timeline-content::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 32px;
+    width: 0; 
+    height: 0; 
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent; 
+    border-right: 10px solid #333; /* Matches border color */
+    transition: border-right-color 0.3s ease;
+}
+
+/* Hover Effects on Card */
+.timeline-content:hover {
+    border-color: mediumspringgreen;
+    transform: translateX(10px); /* Slides slightly right */
+    box-shadow: 0 5px 15px rgba(0, 250, 154, 0.1);
+}
+
+.timeline-content:hover::before {
+    border-right-color: mediumspringgreen;
+}
+
+/* --- Typography --- */
+.timeline-content h2 {
+    color: mediumspringgreen;
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.timeline-content h3 {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.year {
+    display: inline-block;
+    background-color: #222;
+    color: #ccc;
+    font-size: 0.9rem;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #444;
+}
+
+.timeline-content p {
+    color: #bbb;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    .timeline {
+        margin-left: 10px; /* Shift closer to edge */
+    }
+
+    .timeline-content h2 {
+        font-size: 1.3rem;
+    }
+    
+    .timeline-content {
+        padding: 20px;
+    }
+}

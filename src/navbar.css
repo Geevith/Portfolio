@@ -1,0 +1,35 @@
+.navbar{
+    display: flex;
+    background-color:black;
+    
+}
+.nav-links {
+    color: white;
+    display: flex;
+    list-style: none;
+    justify-content: space-evenly;
+    width: 65%;
+    align-items: center;
+    padding-left: 200px;
+    gap: 40px  ;
+}
+.nav-links li:hover{
+    cursor: pointer;
+    transform: scale(1.025);
+}
+.nav-links a{
+    text-decoration: none;
+    color: white;
+}
+.nav-links a:hover{
+    color: rgb(214, 214, 214);
+    transition: 0.3s ;}
+.company-name{
+    text-align: left;
+    color:mediumspringgreen;
+    padding-left: 80px;
+}
+.company-name:hover{
+    cursor: pointer;
+    transform: scale(1.025);
+}

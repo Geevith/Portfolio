@@ -1,0 +1,132 @@
+/* --- Main Container --- */
+.home-container {
+    background-color: black;
+    color: white;
+    /* Occupy full height minus the navbar (approx 80px) */
+    min-height: 90vh; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 10%; /* Responsive side padding */
+    overflow: hidden; /* Prevents scrollbars during animations */
+}
+
+/* --- Layout Wrapper --- */
+.intro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px; /* Space between image and text */
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* --- Image Styling --- */
+.image-wrapper {
+    flex-shrink: 0; /* Prevents image from shrinking on small screens */
+}
+
+.intro img {
+    width: 350px;
+    height: 350px;
+    object-fit: cover; /* Ensures image isn't stretched */
+    border-radius: 50%; /* Perfect circle */
+    border: 4px solid #333; /* Dark border */
+    /* Neon Glow Effect */
+    box-shadow: 0 0 25px rgba(0, 250, 154, 0.3); 
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    animation: floatImage 4s ease-in-out infinite;
+}
+
+.intro img:hover {
+    transform: scale(1.05); /* Slight zoom on hover */
+    border-color: mediumspringgreen;
+}
+
+/* --- Text Styling --- */
+.introtext {
+    max-width: 600px;
+    animation: slideInRight 1s ease-out;
+}
+
+.introtext h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    color: #fff;
+}
+
+.highlight {
+    color: mediumspringgreen; /* Your theme accent color */
+}
+
+.introtext h3 {
+    font-size: 1.15rem;
+    color: #bbb; /* Softer grey for body text */
+    line-height: 1.8; /* Improves readability */
+    font-weight: 400;
+}
+
+/* --- Animations --- */
+
+/* 1. Floating animation for image */
+@keyframes floatImage {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+/* 2. Slide in animation for text */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 3. Waving Hand Animation */
+.wave {
+    display: inline-block;
+    animation: wave-animation 2.5s infinite;
+    transform-origin: 70% 70%;
+}
+
+@keyframes wave-animation {
+    0% { transform: rotate( 0.0deg) }
+    10% { transform: rotate(14.0deg) }
+    20% { transform: rotate(-8.0deg) }
+    30% { transform: rotate(14.0deg) }
+    40% { transform: rotate(-4.0deg) }
+    50% { transform: rotate(10.0deg) }
+    60% { transform: rotate( 0.0deg) }
+    100% { transform: rotate( 0.0deg) }
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 968px) {
+    .intro {
+        flex-direction: column; /* Stack vertically on tablets/phones */
+        text-align: center;
+        gap: 40px;
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+
+    .intro img {
+        width: 250px;
+        height: 250px;
+    }
+
+    .introtext h1 {
+        font-size: 2.5rem;
+    }
+    
+    .introtext h3 {
+        font-size: 1rem;
+    }
+}
